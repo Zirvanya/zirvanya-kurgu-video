@@ -2,7 +2,11 @@
 
 Ses kaydını ver, bitmiş videosunu al. Kaydın yoksa konuyu söyle, metni de sesi de üretir. Kurguyu [OpenCode](https://opencode.ai) içindeki ücretsiz bir yapay zekâ yapar.
 
-Işık, kamera, renk, hareket, geçiş ve ses efektleri **motorun** işi. Model yalnız fikri bulur: hangi sözde ne görünsün, o anda ne olsun. Küçük ve ücretsiz modeller bu yüzden düzgün film çıkarır. Örnek: `ornek/motion.mp4`.
+Işık, kamera, renk, hareket, geçiş ve ses efektleri **motorun** işi. Model yalnız fikri bulur: hangi sözde ne görünsün, o anda ne olsun. Küçük ve ücretsiz modeller bu yüzden düzgün film çıkarır.
+
+[![Örnek filmden kareler](ornek/onizleme.jpg)](ornek/motion.mp4)
+
+Kareler `ornek/motion.mp4` filminden. Sesi de görüntüsü de stüdyodan çıktı.
 
 ## Kurulum
 
@@ -23,12 +27,14 @@ Sonraki videolarda OpenCode'u kendin aç, yalnız 3. adım var. İlk videoda kon
 
 ## Kullanım
 
-Yazdıktan sonra gerisini o sorar. Claude Code, Codex ya da Cursor gibi klasör okuyup komut çalıştırabilen başka bir araç da kullanabilirsin, orada kendi hesabın ve limitin geçer. OpenCode dışında denenmedi.
+"Selam" yazman yeter. Zırvanya kanalının seçilmiş kişisi olarak karşılanırsın, sonra söz sende: ne anlatmak istediğini ve tarzını rahatça yaz. Hepsini tek mesajda da verebilirsin:
 
-| Durak | Ne olur |
+> ses klasöründeki kayit.wav dosyasından enerjik bir YouTube videosu yap
+
+| Adım | Ne olur |
 |---|---|
 | Ses | Kaydını `ses` klasörüne koyarsın ya da Ahmet veya Emel okur |
-| Hava | Konuşmana uyan çeşidi önerir: gezinti, veri, hikâye, sistem, tanıtım |
+| Tarz | Yazdığına göre çeşidi seçer: gezinti, veri, hikâye, sistem, tanıtım |
 | Plan | Kaydın tamamı için hangi sözde ne olacağını ve nedenini gösterir |
 | Pilot | İlk 20 saniyeyi çeker, beğenirsen sürer |
 | Film | `videolar/<ad>/film.mp4` |
@@ -36,6 +42,8 @@ Yazdıktan sonra gerisini o sorar. Claude Code, Codex ya da Cursor gibi klasör 
 Beğenmediğin yeri aynı sohbette söyle: "8. saniyede logoyu göster, sayıyı daha geç getir." Yarım kalırsa "devam et" yaz. Uzun kaydı araç birer dakikalık bölümlere ayırır, sonunda birleştirir.
 
 Kendi fotoğrafını ya da ekran kaydını `videolar/<ad>/` içine koyup söylersen filmde kullanır.
+
+Claude Code, Codex ya da Cursor gibi klasör okuyup komut çalıştırabilen başka bir araç da kullanabilirsin, orada kendi hesabın ve limitin geçer. OpenCode dışında denenmedi.
 
 ## Bilmen gerekenler
 

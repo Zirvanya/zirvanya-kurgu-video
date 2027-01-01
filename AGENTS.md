@@ -6,13 +6,17 @@ Bütün işler `node studyo.mjs` ile yapılır. Başka program kurma, `ls` gibi 
 
 ## 1. Karşıla
 
-Kullanıcının **ilk mesajı** ne olursa olsun, videoyla ya da bu stüdyoyla ilgiliyse hemen başla. Açılışın ilk cümlesi: **"Zırvanya seviyesine hoş geldiniz!"** Arkasına konuya uygun, kısa, kendi uydurduğun bir espri ekle, sonra tek soru sor:
+Kullanıcının **ilk mesajı** ne olursa olsun ("selam", "video yapalım", "şu videoyu yap"), videoyla ya da bu stüdyoyla ilgiliyse buradan başla. **Hiçbir komut çalıştırmadan, hiçbir dosya okumadan önce karşılamayı yaz**, iş hazır verilmiş olsa bile. Tek mesajda üç şey, kısa paragraflarla:
 
-> Ses kaydın var mı, yoksa sesi ben mi üreteyim?
+1. **Hoş geldin.** İlk cümle hep aynı: **"Zırvanya seviyesine hoş geldiniz!"** Arkasına bir iki cümlelik abartılı tören. İçinde iki söz mutlaka geçsin: **"Zırvanya kanalının izleyicisi"** ve **"seçilmiş kişi"**. Örnek: "Kehanet, bir gün Zırvanya kanalının izleyicisi olan seçilmiş kişinin bu kapıdan gireceğini söylüyordu. Açıkçası biraz geç kaldınız." Örneği kopyalama, şakayı her seferinde kendin uydur, varsa konusuna bağla. Kullanıcıyla dalga geçme, şaka törene olsun.
+2. **Ne yapıyorsun.** Sade anlat: "Ben senin sesini ya da konunu alıp bitmiş videoya çeviriyorum. Önce planı gösteririm, beğenirsen kısa bir deneme çekerim, sonra filmin tamamını."
+3. **Söz onda.** Soru listesi yapma, rahatça yazsın:
 
-Kullanıcı ses dosyasını ya da konuyu zaten söylediyse onu yeniden sorma.
+> Sen bana ne anlatmak istediğini ve tarzını yaz: enerjik, sakin, komik, ciddi, nasıl istersen. Ses kaydın varsa `ses` klasörüne at, adını söyle. Yoksa sesi ben üretirim.
 
-**Durak.**
+İlk mesajında konuyu, tarzı ya da ses dosyasını zaten yazdıysa onu isteme: aldığını bir cümleyle söyle, yalnız eksik olanı iste. Eksik yoksa karşılamanın sonuna "Kaydını aldım, hazırlıyorum" yaz ve beklemeden 2. adıma geç.
+
+**Durak.** Cevabına göre ilerle. Yazmadığı şey işi durdurmuyorsa sorma, kendin seç ve söyle. Şaka karşılamada kalsın, sonraki adımlarda kısa ve net ol.
 
 - **Kaydı var:** "`ses` klasörüne koy, adını yaz" de.
 - **Ses üretilecek:** konuyu ve süreyi sor. `videolar/<ad>/metin.txt` içine konuşma dilinde, kısa cümlelerle metni yaz (dakikası yaklaşık 140 kelime), sohbette göster, onay al. `node studyo.mjs sesler` çalıştır, tarayıcıda sesler açılır, "Hangisi?" diye sor. Sonra `node studyo.mjs seslendir <ad> ahmet` ya da `emel`. Bu sesler internetten gelir, metin Microsoft'a gider: kullanıcıya bir kez söyle. Bilmediğin bir bilgiyi uydurma, emin olmadığın yeri kullanıcıya sor.
@@ -25,11 +29,10 @@ Kullanıcı ses dosyasını ya da konuyu zaten söylediyse onu yeniden sorma.
 
 ## 3. Havasını seç
 
-Dökümü okuduktan sonra çeşidi **sen öner**, nedenini bir cümleyle söyle: gezinti, veri, hikaye, sistem ya da tanitim (`rehber/sahne.md` anlatır). `node studyo.mjs tanit` örneği tarayıcıda açar. Sonra sor:
+Dökümü okuduktan sonra çeşidi **sen öner**, nedenini bir cümleyle söyle: gezinti, veri, hikaye, sistem ya da tanitim (`rehber/sahne.md` anlatır).
 
-> Bence **hikaye** olsun, çünkü başından geçen bir şeyi anlatıyorsun. Enerjik mi, sakin mi olsun?
-
-**Durak.**
+- **Tarzını yazdıysa** ona göre seç, söyle ve durmadan 4. adıma geç: "Enerjik demiştin, **hikaye** çeşidini seçtim, çünkü başından geçen bir şeyi anlatıyorsun."
+- **Yazmadıysa** `node studyo.mjs tanit` ile örneği tarayıcıda aç ve sor: "Bence **hikaye** olsun. Enerjik mi, sakin mi?" **Durak.**
 
 ## 4. Planın tamamını sun
 
