@@ -188,8 +188,8 @@ Bir sahnede bir parça çoğu zaman yeter. İki parça ilişki anlatır: `parca:
 
 | Parça | Yazılışı |
 |---|---|
-| simge | `{simge: 'robot'}` İngilizce ad, kendisi iner: robot, brain, money, clock, warning, lightbulb, gear, lock, phone, rocket, trophy, house, heart... |
-| adet | `{adet: 4, simge: 'rocket'}` sayarak yanar |
+| simge | `{simge: 'robot'}` İngilizce ad, kendisi iner: robot, brain, money, clock, warning, lightbulb, gear, lock, device-mobile (cep telefonu), video-camera, rocket, trophy, house, heart... |
+| adet | `{adet: 4, simge: 'rocket'}` sayarak yanar, en çok 60 |
 | kisi | `{kisi: 1}` ya da `{kisi: 4, adlar: ['ALİ', 'SEN']}` ışıklı odada siluet |
 | kart | `{kart: 'HAYIR', alt: 'kısa açıklama'}` büyük sözlü kart |
 | dugme | `{dugme: 'BAŞLAT', an: 'bastım'}` o sözde basılır |

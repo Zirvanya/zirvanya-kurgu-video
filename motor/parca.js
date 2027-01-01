@@ -26,7 +26,7 @@ export const PARCA = {
   },
   /** Aynı simgeden birkaç tane, sayarak yanar. {adet: 4, simge: 'user'} */
   async adet(k, o) {
-    const n = Math.max(1, Math.min(24, Math.round(o.adet))), [z, m, y] = renkSec(k, o.renk, 'krem'), im = await k.simge(o.simge ?? 'user', m), sut = n <= 5 ? n : n <= 12 ? Math.ceil(n / 2) : Math.ceil(n / 3), sat = Math.ceil(n / sut), a = 2.05, L = [];
+    if (o.adet > 60) throw new Error(`adet en çok 60, ekranda ${o.adet} tane sayılmaz. Onun yerine: {sayi: ${o.adet}, alt: "..."}`); const n = Math.max(1, Math.round(o.adet)), [z, m, y] = renkSec(k, o.renk, 'krem'), im = await k.simge(o.simge ?? 'user', m), sut = n <= 5 ? n : n <= 12 ? Math.ceil(n / 2) : n <= 24 ? Math.ceil(n / 3) : Math.ceil(Math.sqrt(n * 2)), sat = Math.ceil(n / sut), a = 2.05, L = [];
     for (let i = 0; i < n; i++) { const l = lev(k, k.g, 1.7, 1.7, (x, W) => { x.fillStyle = z; x.fillRect(0, 0, W, W); x.drawImage(im, W * .18, W * .18, W * .64, W * .64); }, {r: .42, kal: .26, zemin: y, px: 130}), s = Math.floor(i / sut), bu = s === sat - 1 ? n - s * sut : sut; l.g.position.set((i % sut - (bu - 1) / 2) * a, ((sat - 1) / 2 - s) * a, 0); L.push(l); }
     const ara = Math.min(.16, 1.1 / n); return {en: sut * a - .3, boy: sat * a - .3, gor(t, u) { L.forEach((l, i) => { const q = ilerleme(t, u.an + i * ara, .35); l.durum(Math.min(u.y, q), {hale: u.h, taban: .16}); l.g.position.z = .5 * vur(t, u.an + i * ara, 6) * (t > u.an + i * ara ? 1 : 0); }); }};
   },
