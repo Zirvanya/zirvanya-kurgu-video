@@ -40,7 +40,7 @@ const hazir = (tur) => (bellek[tur] ??= (() => { const [x, g, o] = SES[tur](); l
 /** Konuşma + efektler. Efektin gücü konuşmanın kendi gücünden ölçülür: fısıldayana da bağırana da uyar. */
 export function karistir(ses, L, oran = 1) {
   const G = [...guc(ses)].filter((v) => v > -50).sort((a, b) => a - b), ort = 10 ** ((G[Math.floor(G.length * .7)] ?? -22) / 20), o = new Float32Array(ses); let n = 0;
-  for (const {t, tur, g} of L) { if (!SES[tur]) continue; const h = hazir(tur), b = N(t - h.o), k = ort * 2 * h.g * g * oran * (.88 + .12 * Math.sin(t * 37)); for (let i = Math.max(0, -b); i < h.x.length && b + i < o.length; i++) o[b + i] += h.x[i] * k; n++; }
+  for (const {t, tur, g} of L) { if (!SES[tur]) continue; const h = hazir(tur), b = N(t - h.o), k = ort * 1.5 * h.g * g * oran * (.88 + .12 * Math.sin(t * 37)); for (let i = Math.max(0, -b); i < h.x.length && b + i < o.length; i++) o[b + i] += h.x[i] * k; n++; }
   let tepe = 0; for (const v of o) tepe = Math.max(tepe, Math.abs(v)); if (tepe > .98) for (let i = 0; i < o.length; i++) o[i] *= .98 / tepe; return {x: o, n};
 }
 export const TURLER = Object.keys(SES);

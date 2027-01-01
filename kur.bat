@@ -34,10 +34,11 @@ if errorlevel 1 (
   echo   Eksik kalan var. Bu pencereyi kapat, kur dosyasına bir kez daha çift tıkla.
 ) else (
   echo.
-  echo   Kurulum bitti. Şimdi:
-  echo     1. OpenCode'u aç, bu klasörü seç:
+  echo   Kurulum bitti, OpenCode açılıyor. Şimdi:
+  echo     1. OpenCode'da proje olarak bu klasörü seç:
   for %%d in (.) do echo        %%~fd
   echo     2. "video yapalım" yaz.
+  if exist "%APPDATA%\Microsoft\Windows\Start Menu\Programs\OpenCode.lnk" start "" "%APPDATA%\Microsoft\Windows\Start Menu\Programs\OpenCode.lnk"
 )
 echo.
 pause

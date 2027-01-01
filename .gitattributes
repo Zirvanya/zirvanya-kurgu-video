@@ -1,2 +1,3 @@
 *.bat -text
+*.command -text
 *.mp4 binary

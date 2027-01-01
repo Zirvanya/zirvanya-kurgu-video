@@ -6,23 +6,24 @@ Işık, kamera, renk, hareket, geçiş ve ses efektleri **motorun** işi. Model 
 
 ## Kurulum
 
-**[Zip dosyasını indir](https://github.com/Zirvanya/zirvanya-kurgu-video/archive/refs/heads/main.zip)**, sağ tıkla, "Tümünü ayıkla" de.
+**1. [Zip dosyasını indir](https://github.com/Zirvanya/zirvanya-kurgu-video/archive/refs/heads/main.zip)** ve masaüstüne çıkar (sağ tıkla, "Tümünü ayıkla"). Çıkan klasör stüdyonun kendisidir, ayrıca klasör oluşturma.
 
-**Windows:** klasördeki `kur` dosyasına çift tıkla. Node.js, ffmpeg, uv ve OpenCode eksikse kurar. "Windows kişisel bilgisayarınızı korudu" yazısı çıkarsa bunun nedeni dosyanın imzasız olmasıdır. İçini Not Defteri'yle açıp okuyabilirsin. Devam etmek için "Ek bilgi", sonra "Yine de çalıştır".
+**2. Kurulum dosyasına bir kez çift tıkla.** Eksik olan her şeyi kurar: Node.js, ffmpeg, uv, OpenCode ve stüdyonun paketleri. Mac'te Homebrew ve Chrome da yoksa onları da.
 
-**Mac:** [Homebrew](https://brew.sh) ve [OpenCode](https://opencode.ai) kur, sonra Terminal'de klasörün içinde:
+| | Dosya | Uyarı çıkarsa |
+|---|---|---|
+| Windows | `kur` | "Ek bilgi", sonra "Yine de çalıştır" |
+| Mac | `kur-mac` | Sistem Ayarları, Gizlilik ve Güvenlik, "Yine de Aç" |
 
-```
-brew install node ffmpeg uv
-npm ci
-node studyo.mjs kontrol
-```
+Uyarının nedeni dosyanın imzasız olmasıdır. İçi düz yazıdır, açıp okuyabilirsin.
 
-Chrome ya da Edge gerekir. İlk videoda konuşmayı yazıya döken model iner (yaklaşık 1,5 GB, bir kez).
+**3. Kurulum bitince OpenCode açılır. Proje olarak bu klasörü seç, "video yapalım" yaz.** Model klasördeki yönergeyi kendisi okur.
+
+Sonraki videolarda OpenCode'u kendin aç, yalnız 3. adım var. İlk videoda konuşmayı yazıya döken model iner (yaklaşık 1,5 GB, bir kez).
 
 ## Kullanım
 
-OpenCode'da bu klasörü aç, "video yapalım" yaz. Gerisini o sorar:
+Yazdıktan sonra gerisini o sorar. Claude Code, Codex ya da Cursor gibi klasör okuyup komut çalıştırabilen başka bir araç da kullanabilirsin, orada kendi hesabın ve limitin geçer. OpenCode dışında denenmedi.
 
 | Durak | Ne olur |
 |---|---|
