@@ -1,0 +1,18 @@
+// Gerçek harita: ülke sınırları Natural Earth verisinden (kamu malı), şehirlerin yeri GeoNames'ten gelir.
+import {karistir} from './cizim.js';
+const tuval = (w, h) => Object.assign(document.createElement('canvas'), {width: w, height: h});
+let D = null;
+const merk = (e) => Math.log(Math.tan(Math.PI / 4 + Math.max(-84, Math.min(84, e)) * Math.PI / 360)) * 180 / Math.PI;
+/** Topojson yaylarını ülke çokgenlerine açar. */
+function coz(j) { const {scale: [a, b], translate: [c, d]} = j.transform, Y = j.arcs.map((y) => { let x = 0, z = 0; return y.map(([p, q]) => [(x += p) * a + c, (z += q) * b + d]); }), hal = (r) => { const q = r.flatMap((i) => (i < 0 ? [...Y[~i]].reverse() : Y[i])), X = q.map((n) => n[0]); return Math.max(...X) - Math.min(...X) > 300 ? q.map(([x, y]) => [x < 0 ? x + 360 : x, y]) : q; }; return j.objects.countries.geometries.map((g) => ({ad: g.properties.name, P: (g.type === 'Polygon' ? [g.arcs] : g.arcs ?? []).map((p) => p.map(hal))})); }
+const icinde = (P, x, y) => { let k = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) if ((P[i][1] > y) !== (P[j][1] > y) && x < (P[j][0] - P[i][0]) * (y - P[i][1]) / (P[j][1] - P[i][1]) + P[i][0]) k = !k; return k; };
+export async function haritaCiz(L, yer, R, sahne, renkler) {
+  const N = L.map((x) => (typeof x === 'object' && !Array.isArray(x) ? x.yer : x)), Q = N.map((n) => { const y = yer[n]; if (!y) throw new Error(`${sahne}: haritada "${n}" bulunamadı. Şehrin bilinen adını yaz`); return y; }); D ??= coz(await fetch('/' + yer._dosya).then((r) => r.json()));
+  const X = Q.map((q) => q.boy), Y = Q.map((q) => merk(q.en)), w = 2600, h = 1500, span = Math.max(20, (Math.max(...X) - Math.min(...X)) * 2, (Math.max(...Y) - Math.min(...Y)) * 2 * w / h), k = w / span, mx = (Math.min(...X) + Math.max(...X)) / 2, my = (Math.min(...Y) + Math.max(...Y)) / 2, p = ([a, b]) => [w / 2 + (a - mx) * k, h / 2 - (merk(b) - my) * k];
+  const c = tuval(w, h), x = c.getContext('2d'), bel = !renkler, su = bel ? karistir(R.fon[1], R.fon[0], .4) : renkler[2], kara = bel ? karistir(R.panel2, '#8a7a5c', .38) : renkler[1], on = bel ? karistir(kara, R.vurgu, .42) : renkler[0]; x.fillStyle = su; x.fillRect(0, 0, w, h);
+  x.strokeStyle = 'rgba(255,255,255,.05)'; x.lineWidth = 2; for (let i = -180; i <= 180; i += 5) { const [a] = p([i, 0]); x.beginPath(); x.moveTo(a, 0); x.lineTo(a, h); x.stroke(); } for (let i = -80; i <= 80; i += 5) { const [, b] = p([0, i]); x.beginPath(); x.moveTo(0, b); x.lineTo(w, b); x.stroke(); }
+  const U = D.map((u) => ({...u, sec: Q.some((q) => u.P.some((g) => icinde(g[0], q.boy, q.en)))})), yol = (u) => { const t = new Path2D(); for (const g of u.P) for (const r of g) { if (r.every(([a]) => a < mx - span || a > mx + span)) continue; r.forEach((n, i) => { const [a, b] = p(n); i ? t.lineTo(a, b) : t.moveTo(a, b); }); t.closePath(); } return t; }, T = U.map((u) => [u, yol(u)]);
+  x.save(); x.shadowColor = 'rgba(0,0,0,.5)'; x.shadowBlur = 34; x.shadowOffsetY = 12; x.fillStyle = kara; const hep = new Path2D(); for (const [, t] of T) hep.addPath(t); x.fill(hep); x.restore(); for (const [u, t] of T) { x.fillStyle = u.sec ? on : kara; x.fill(t, 'evenodd'); x.strokeStyle = bel ? 'rgba(0,0,0,.45)' : 'rgba(255,255,255,.6)'; x.lineWidth = 3; x.stroke(t); }
+  const AD = new Intl.DisplayNames(['tr'], {type: 'region'}); void AD; x.textAlign = 'center'; for (const [u] of T) { const g = u.P.map((a) => a[0]).sort((a, b) => b.length - a.length)[0]; if (!g) continue; const A = g.map(p), a0 = Math.min(...A.map((a) => a[0])), a1 = Math.max(...A.map((a) => a[0])), b0 = Math.min(...A.map((a) => a[1])), b1 = Math.max(...A.map((a) => a[1])); u.orta = [(a0 + a1) / 2, (b0 + b1) / 2, a1 - a0, b1 - b0]; }
+  return {c, P: Q.map((q) => p([q.boy, q.en])), ad: N};
+}

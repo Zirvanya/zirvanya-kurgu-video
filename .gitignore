@@ -1,0 +1,6 @@
+node_modules/
+yerel.json
+ses/*
+muzik/*
+videolar/*
+!.gitkeep

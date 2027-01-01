@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "opencode/muse-ember-1.1-free",
+  "permission": {
+    "edit": "allow",
+    "webfetch": "deny",
+    "external_directory": "deny",
+    "bash": { "*": "ask", "node studyo.mjs *": "allow" }
+  },
+  "provider": { "opencode": { "models": { "muse-ember-1.1-free": { "options": { "reasoningSummary": "detailed" } } } } }
+}

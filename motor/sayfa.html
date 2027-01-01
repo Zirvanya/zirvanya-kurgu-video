@@ -1,0 +1,13 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><title>Zırvanya Kurgu Video</title>
+<style>html,body{margin:0;background:#111;height:100%;overflow:hidden}canvas{display:block;width:100%;height:100%;object-fit:contain}audio{position:fixed;left:16px;right:16px;bottom:14px;width:calc(100% - 32px)}pre{color:#ffb84d;font:18px/1.5 monospace;padding:30px;white-space:pre-wrap}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/","motor":"/motor/motor.js"}}</script><body><script type="module">
+const q = new URLSearchParams(location.search), klasor = `/videolar/${q.get('ad')}/`;
+if (q.has('tanit')) window.hazir = true; else try {
+  const {ac} = await import("motor"), d = window.d = await ac({klasor, ad: q.get('ad')}), c = d.cekim.r.domElement;
+  window.kareler = async (L, alt, fps, k = .93) => { const o = []; for (const t of L) { d.cekim.kare(t, alt, fps); const b = await new Promise((r) => c.toBlob(r, 'image/jpeg', k)), u = new Uint8Array(await b.arrayBuffer()); let s = ''; for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode(...u.subarray(i, i + 32768)); o.push(btoa(s)); } return o; };
+  window.sesler = () => d.sesler?.() ?? [];
+  window.raporlar = (L) => L.map((t) => d.rapor(t));
+  if (q.has('izle')) { const a = Object.assign(document.createElement('audio'), {src: klasor + 'konusma.wav', controls: true}); document.body.append(a); const dongu = () => { d.cekim.kare(Math.min(d.son, a.currentTime), 3, 60); requestAnimationFrame(dongu); }; dongu(); }
+  window.hazir = true;
+} catch (e) { window.hata = String(e.stack ?? e); document.body.insertAdjacentHTML('beforeend', '<pre></pre>'); document.querySelector('pre').textContent = e.message; }
+</script></body></html>
